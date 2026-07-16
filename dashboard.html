@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bank Marketing Funnel — Dashboard</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:20px;color:#222}
+    .row{display:flex;gap:20px;flex-wrap:wrap}
+    .card{background:#fff;border:1px solid #eee;padding:16px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+    .card.wide{flex:1 1 100%}
+    .metric{font-size:20px;font-weight:700}
+    .subtitle{color:#666;font-size:13px}
+    img{max-width:100%;height:auto;border:1px solid #f0f0f0;padding:6px;background:#fafafa}
+    table{border-collapse:collapse;width:100%;margin-top:8px}
+    th,td{border:1px solid #eee;padding:6px;text-align:left}
+  </style>
+</head>
+<body>
+  <h1>Bank Marketing — Lead-to-Customer Dashboard</h1>
+  <div id="summary" class="row"></div>
+
+  <div class="row">
+    <div class="card wide">
+      <h2>Funnel</h2>
+      <img src="charts/01_funnel.png" alt="Funnel chart">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1 1 45%">
+      <h3>Channel Performance</h3>
+      <img src="charts/02_channel.png" alt="Channel">
+    </div>
+    <div class="card" style="flex:1 1 45%">
+      <h3>Monthly Performance</h3>
+      <img src="charts/03_monthly.png" alt="Monthly">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1 1 30%">
+      <h3>Lead Quality</h3>
+      <img src="charts/04_lead_quality.png" alt="Lead quality">
+    </div>
+    <div class="card" style="flex:1 1 30%">
+      <h3>Contact Frequency</h3>
+      <img src="charts/05_contact_frequency.png" alt="Contact frequency">
+    </div>
+    <div class="card" style="flex:1 1 30%">
+      <h3>Top Segments (Job)</h3>
+      <img src="charts/06_segment_job.png" alt="Job segments">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card wide">
+      <h3>Campaign Comparison</h3>
+      <img src="charts/07_campaign_comparison.png" alt="Campaign comparison">
+    </div>
+  </div>
+
+  <script>
+    async function loadKPIs(){
+      try{
+        const res = await fetch('kpis.json');
+        const k = await res.json();
+        const summary = document.getElementById('summary');
+        const html = `
+          <div class="card" style="flex:1 1 30%">
+            <div class="subtitle">Leads Contacted</div>
+            <div class="metric">${k.n_contacted.toLocaleString()}</div>
+            <div class="subtitle">Engaged (>=60s): ${k.n_engaged.toLocaleString()} (${k.contact_to_engaged_pct}%)</div>
+            <div class="subtitle">Converted: ${k.n_converted.toLocaleString()} (${k.overall_conversion_pct}%)</div>
+          </div>
+          <div class="card" style="flex:1 1 30%">
+            <div class="subtitle">Top channel (conv %)</div>
+            <div class="metric">${k.channel_table[0].contact} — ${k.channel_table[0].conv_rate}%</div>
+            <table><tr><th>Channel</th><th>Contacted</th><th>Conv %</th></tr>${k.channel_table.map(c=>`<tr><td>${c.contact}</td><td>${c.contacted}</td><td>${c.conv_rate}%</td></tr>`).join('')}</table>
+          </div>
+          <div class="card" style="flex:1 1 30%">
+            <div class="subtitle">Best month</div>
+            <div class="metric">${k.best_month.month.toUpperCase()} — ${k.best_month.conv_rate}%</div>
+            <div class="subtitle">Busiest month: ${k.busiest_month.month.toUpperCase()} — ${k.busiest_month.contacted.toLocaleString()} contacts</div>
+          </div>
+        `;
+        summary.innerHTML = html;
+      }catch(e){
+        console.error(e);
+      }
+    }
+    loadKPIs();
+  </script>
+</body>
+</html>

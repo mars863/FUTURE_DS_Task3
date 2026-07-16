@@ -1,0 +1,207 @@
+{
+  "n_contacted": 41176,
+  "n_engaged": 36997,
+  "n_converted": 4639,
+  "contact_to_engaged_pct": 89.9,
+  "engaged_to_converted_pct": 12.5,
+  "overall_conversion_pct": 11.27,
+  "drop_off_stage1_pct": 10.1,
+  "drop_off_stage2_pct": 87.5,
+  "channel_table": [
+    {
+      "contact": "cellular",
+      "contacted": 26135,
+      "engaged": 23934,
+      "converted": 3852,
+      "engage_rate": 91.6,
+      "conv_rate": 14.7
+    },
+    {
+      "contact": "telephone",
+      "contacted": 15041,
+      "engaged": 13063,
+      "converted": 787,
+      "engage_rate": 86.8,
+      "conv_rate": 5.2
+    }
+  ],
+  "monthly_table": [
+    {
+      "month": "mar",
+      "contacted": 546,
+      "converted": 276,
+      "conv_rate": 50.5
+    },
+    {
+      "month": "apr",
+      "contacted": 2631,
+      "converted": 539,
+      "conv_rate": 20.5
+    },
+    {
+      "month": "may",
+      "contacted": 13767,
+      "converted": 886,
+      "conv_rate": 6.4
+    },
+    {
+      "month": "jun",
+      "contacted": 5318,
+      "converted": 559,
+      "conv_rate": 10.5
+    },
+    {
+      "month": "jul",
+      "contacted": 7169,
+      "converted": 648,
+      "conv_rate": 9.0
+    },
+    {
+      "month": "aug",
+      "contacted": 6176,
+      "converted": 655,
+      "conv_rate": 10.6
+    },
+    {
+      "month": "sep",
+      "contacted": 570,
+      "converted": 256,
+      "conv_rate": 44.9
+    },
+    {
+      "month": "oct",
+      "contacted": 717,
+      "converted": 315,
+      "conv_rate": 43.9
+    },
+    {
+      "month": "nov",
+      "contacted": 4100,
+      "converted": 416,
+      "conv_rate": 10.1
+    },
+    {
+      "month": "dec",
+      "contacted": 182,
+      "converted": 89,
+      "conv_rate": 48.9
+    }
+  ],
+  "best_month": {
+    "month": "mar",
+    "conv_rate": 50.5,
+    "contacted": 546
+  },
+  "worst_month": {
+    "month": "may",
+    "conv_rate": 6.4,
+    "contacted": 13767
+  },
+  "busiest_month": {
+    "month": "may",
+    "contacted": 13767,
+    "conv_rate": 6.4
+  },
+  "poutcome_table": [
+    {
+      "poutcome": "success",
+      "contacted": 1373,
+      "converted": 894,
+      "conv_rate": 65.1
+    },
+    {
+      "poutcome": "failure",
+      "contacted": 4252,
+      "converted": 605,
+      "conv_rate": 14.2
+    },
+    {
+      "poutcome": "nonexistent",
+      "contacted": 35551,
+      "converted": 3140,
+      "conv_rate": 8.8
+    }
+  ],
+  "job_table": [
+    {
+      "job": "student",
+      "contacted": 875,
+      "converted": 275,
+      "conv_rate": 31.4
+    },
+    {
+      "job": "retired",
+      "contacted": 1718,
+      "converted": 434,
+      "conv_rate": 25.3
+    },
+    {
+      "job": "unemployed",
+      "contacted": 1014,
+      "converted": 144,
+      "conv_rate": 14.2
+    },
+    {
+      "job": "admin.",
+      "contacted": 10419,
+      "converted": 1351,
+      "conv_rate": 13.0
+    },
+    {
+      "job": "management",
+      "contacted": 2924,
+      "converted": 328,
+      "conv_rate": 11.2
+    },
+    {
+      "job": "unknown",
+      "contacted": 330,
+      "converted": 37,
+      "conv_rate": 11.2
+    },
+    {
+      "job": "technician",
+      "contacted": 6739,
+      "converted": 730,
+      "conv_rate": 10.8
+    },
+    {
+      "job": "self-employed",
+      "contacted": 1421,
+      "converted": 149,
+      "conv_rate": 10.5
+    },
+    {
+      "job": "housemaid",
+      "contacted": 1060,
+      "converted": 106,
+      "conv_rate": 10.0
+    },
+    {
+      "job": "entrepreneur",
+      "contacted": 1456,
+      "converted": 124,
+      "conv_rate": 8.5
+    },
+    {
+      "job": "services",
+      "contacted": 3967,
+      "converted": 323,
+      "conv_rate": 8.1
+    },
+    {
+      "job": "blue-collar",
+      "contacted": 9253,
+      "converted": 638,
+      "conv_rate": 6.9
+    }
+  ],
+  "legacy_conv_rate": 11.7,
+  "primary_conv_rate": 11.27,
+  "cellular_conv": 14.738855940309929,
+  "telephone_conv": 5.232364869357091,
+  "success_prior_conv": 65.1128914785142,
+  "no_prior_conv": 8.832381648898766,
+  "single_contact_conv": 13.0373142792333,
+  "many_contact_conv": 4.108047270680923
+}
